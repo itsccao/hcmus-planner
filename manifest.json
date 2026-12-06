@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "HCMUS Planner",
+  "version": "1.0.0",
+  "description": "Tải danh sách lớp mở và xếp thời khóa biểu HCMUS.",
+  "minimum_chrome_version": "105",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "icons": {
+    "16": "icons/hat-16.png",
+    "32": "icons/hat-32.png",
+    "48": "icons/hat-48.png",
+    "128": "icons/hat-128.png"
+  },
+  "action": {
+    "default_title": "HCMUS Planner",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/hat-16.png",
+      "32": "icons/hat-32.png"
+    }
+  }
+}

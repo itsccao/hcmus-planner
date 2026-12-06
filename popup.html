@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi" class="popup-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HCMUS Planner</title>
+  <link rel="stylesheet" href="css/ui.css">
+</head>
+<body class="popup">
+  <div class="popup-heading">
+    <h1>HCMUS Planner</h1>
+    <button id="theme" class="icon-button" type="button" aria-label="Bật giao diện tối">
+      <svg width="24" height="24" aria-hidden="true"><use href="icons/icons.svg#moon"></use></svg>
+    </button>
+  </div>
+  <p id="portal-state" role="status">Đang kiểm tra tab hiện tại…</p>
+  <p id="portal-error" class="portal-error" role="alert" hidden></p>
+  <button id="load-portal" class="primary" disabled>Tải danh sách từ Portal</button>
+  <a id="portal-link" href="https://new-portal2.hcmus.edu.vn/Default.aspx" target="_blank" rel="noopener">Mở Portal HCMUS</a>
+  <a class="button with-icon" href="planner.html#import" target="_blank" title=".xlsx hoặc .csv">
+    <svg aria-hidden="true"><use href="icons/icons.svg#import"></use></svg>Import
+  </a>
+  <a class="button with-icon" href="planner.html" target="_blank">
+    <svg aria-hidden="true"><use href="icons/icons.svg#saved-calendar"></use></svg>Các TKB đã lưu
+  </a>
+  <script src="js/theme.js"></script>
+  <script type="module" src="js/popup.js"></script>
+</body>
+</html>

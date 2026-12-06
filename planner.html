@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thời khóa biểu · HCMUS Planner</title>
+  <link rel="stylesheet" href="css/ui.css">
+</head>
+<body class="planner">
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="brand">
+        <a id="home-link" class="brand-home" href="planner.html" aria-label="Trang đầu HCMUS Planner">
+          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="icons/extension-icon.svg#graduation-cap"></use>
+          </svg>
+        </a>
+        <h1>HCMUS Planner</h1>
+      </div>
+      <div class="actions">
+        <span id="save-state" role="status"></span>
+        <button id="theme" class="icon-button" type="button" aria-label="Bật giao diện tối">
+          <svg width="24" height="24" aria-hidden="true"><use href="icons/icons.svg#moon"></use></svg>
+        </button>
+        <button id="settings-open" class="icon-button" type="button" aria-label="Cài đặt" title="Cài đặt" aria-haspopup="dialog">
+          <svg width="20" height="20" aria-hidden="true"><use href="icons/icons.svg#settings"></use></svg>
+        </button>
+        <button id="calendar" disabled>Chép sang Google Calendar</button>
+        <button id="saved-open" class="with-icon" aria-haspopup="dialog">
+          <svg aria-hidden="true"><use href="icons/icons.svg#saved-calendar"></use></svg>Các TKB đã lưu
+        </button>
+        <button id="reset" class="danger with-icon" disabled>
+          <svg aria-hidden="true"><use href="icons/icons.svg#reset"></use></svg>Đặt lại lịch
+        </button>
+        <button id="save" class="primary with-icon" disabled>
+          <svg aria-hidden="true"><use href="icons/icons.svg#save-unsaved"></use></svg>Lưu lịch
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="workspace">
+    <aside class="catalog" aria-label="Chọn lịch">
+      <div class="catalog-tools" id="catalog-panel">
+        <h2 id="catalog-title">Lớp mở</h2>
+        <p id="catalog-meta" class="muted"></p>
+        <div class="file-actions">
+          <button id="import" class="with-icon" title=".xlsx hoặc .csv">
+            <svg aria-hidden="true"><use href="icons/icons.svg#import"></use></svg>Import
+          </button>
+          <input id="file" type="file" accept=".xlsx,.csv" hidden>
+          <details id="download-menu">
+            <summary class="button with-icon">
+              <svg aria-hidden="true"><use href="icons/icons.svg#download"></use></svg>Tải về máy
+            </summary>
+            <div class="dropdown">
+              <button id="xlsx" disabled>Excel (.xlsx)</button>
+              <button id="csv" disabled>CSV (.csv)</button>
+            </div>
+          </details>
+        </div>
+        <button id="combo-open" class="combo-open" aria-haspopup="dialog" disabled>
+          <span class="combo-face">
+            <span class="with-icon"><svg aria-hidden="true"><use href="icons/icons.svg#combinations"></use></svg>Tạo lịch học bằng tổ hợp</span>
+          </span>
+          <span class="combo-badge" aria-hidden="true">UwU</span>
+          <svg class="combo-cat" aria-hidden="true" viewBox="0 0 56 30">
+            <path d="M2 17h17M6 21h14M3 25h18" stroke="#67e8f9" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M19 22c-6 0-8-5-5-9" fill="none" stroke="#fb38d0" stroke-width="2" stroke-linecap="round"/>
+            <path d="M22 10l2-7 7 5h7l7-5 2 7 3 7-2 7-7 3H29l-7-4-2-6z" fill="#201039" stroke="#ff55e8" stroke-width="1.8"/>
+            <path d="M28 16h3m8 0h3m-8 4 1 1 1-1" fill="none" stroke="#8df9ff" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M50 6h6m-3-3v6M3 8h6M6 5v6" stroke="#fff59b" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <p id="catalog-status" class="status" role="status" hidden></p>
+        <label class="sr-only" for="search">Tìm lớp</label>
+        <input id="search" type="search" placeholder="Tìm mã môn, tên môn, lớp…" disabled>
+        <p id="results-meta" class="muted" aria-live="polite"></p>
+        <ul id="results" class="results"></ul>
+        <div class="pagination" id="pagination" hidden>
+          <button id="previous">Trước</button><span id="page-number"></span><button id="next">Sau</button>
+        </div>
+      </div>
+      <section id="combo-panel" class="catalog-tools" aria-labelledby="combo-panel-title" hidden>
+        <h2 id="combo-panel-title">Các tổ hợp lịch</h2>
+        <p id="combo-result-status" class="muted" role="status"></p>
+        <div class="file-actions">
+          <button id="combo-exit">Quay lại xếp lịch</button>
+          <button id="combo-back" aria-haspopup="dialog">Chọn lại môn</button>
+        </div>
+        <p id="combo-save-state" class="status" role="status" hidden></p>
+        <ol id="combo-results" class="choice-list combo-results"></ol>
+        <button id="combo-next" hidden>Xem thêm</button>
+      </section>
+    </aside>
+    <section class="schedule" aria-labelledby="week-title">
+      <div class="week-tools">
+        <div>
+          <h2 id="week-title">Lịch tuần</h2>
+          <p id="week-meta" class="muted" hidden></p>
+        </div>
+        <div class="actions">
+          <button id="periods-open" class="with-icon" aria-haspopup="dialog">
+            <svg aria-hidden="true"><use href="icons/icons.svg#clock"></use></svg>Thời gian biểu
+          </button>
+          <button id="conflict-count" class="warning" hidden></button>
+        </div>
+        <label class="day-control" for="day-select">Ngày
+          <select id="day-select"></select>
+        </label>
+      </div>
+      <div id="calendar-grid" class="calendar-grid" role="region" aria-label="Lịch học theo ngày và giờ"></div>
+    </section>
+  </main>
+  <div id="announcer" class="sr-only" role="status"></div>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <h2 id="settings-title">Cài đặt</h2>
+    <p id="settings-version" class="muted"></p>
+    <h3>Credit</h3>
+    <ul class="credits">
+      <li>Link project trên GitHub:: <a href="https://github.com/itsccao/hcmus-planner" target="_blank" rel="noopener">itsccao/hcmus-planner</a>.</li>
+      <li>Giấy phép dự án <a href="LICENSE" target="_blank" rel="noopener">GNU GPL v3</a>.</li>
+      <li>Icon SVG: <a href="https://reicon.dev/" target="_blank" rel="noopener">Reicon</a>.</li>
+      <li>Theme: <a href="https://github.com/primer/primitives" target="_blank" rel="noopener">primer/primitives</a>.</li>
+      <li>Font: <a href="https://github.com/bettergui/BeVietnamPro" target="_blank" rel="noopener">Be Vietnam Pro</a>.</li>
+      <li>Đọc và xuất Excel: <a href="https://docs.sheetjs.com/docs/getting-started/installation/standalone/" target="_blank" rel="noopener">SheetJS Community Edition</a>.</li>
+      <li>Dữ liệu lớp mở và giờ học được lấy từ Portal và Sổ tay Sinh viên HCMUS.</li>
+    </ul>
+    <h3>Dữ liệu trên máy</h3>
+    <p>Xóa mọi thời khóa biểu, danh sách lớp mở đã lưu.</p>
+    <p id="settings-status" class="status" role="status" hidden></p>
+    <div class="dialog-actions">
+      <button id="settings-delete" class="danger with-icon" type="button">
+        <svg aria-hidden="true"><use href="icons/icons.svg#trash"></use></svg>Xóa hết dữ liệu đã lưu
+      </button>
+      <form method="dialog"><button autofocus>Đóng</button></form>
+    </div>
+  </dialog>
+
+  <dialog id="conflict-dialog" aria-labelledby="conflict-title">
+    <h2 id="conflict-title">Lịch học bị trùng</h2>
+    <p>Các buổi sau có thời gian chồng lên nhau.</p>
+    <ul id="conflict-list" class="conflict-list"></ul>
+    <p id="conflict-error" class="status" role="alert" hidden></p>
+    <div class="dialog-actions">
+      <button id="conflict-close">Quay lại lịch</button>
+      <button id="save-anyway" class="primary">Vẫn lưu lịch</button>
+    </div>
+  </dialog>
+  <dialog id="edit-dialog" aria-labelledby="edit-title">
+    <form id="edit-form">
+      <h2 id="edit-title"></h2>
+      <p id="edit-info" class="muted"></p>
+      <div class="fields">
+        <label for="edit-day">Ngày và lớp <select id="edit-day"></select></label>
+      </div>
+      <p id="edit-error" class="status" role="alert" hidden></p>
+      <div class="dialog-actions edit-actions">
+        <button id="remove" class="danger" type="button">Bỏ lớp</button>
+        <button id="restore" type="button" hidden>Lớp ban đầu</button>
+        <button id="edit-close" type="button">Đóng</button>
+        <button id="move" class="primary" type="submit">Đổi lớp</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="calendar-dialog" aria-labelledby="calendar-title">
+    <form id="calendar-form">
+      <h2 id="calendar-title">Chép sang Google Calendar</h2>
+      <p>Chọn khoảng ngày học. Tải tệp .ics rồi nhập vào Google Calendar để thêm các buổi lặp hằng tuần.</p>
+      <p id="calendar-note" class="muted" hidden></p>
+      <div class="fields">
+        <label for="calendar-from">Ngày bắt đầu <input type="date" id="calendar-from" required></label>
+        <label for="calendar-through">Ngày kết thúc <input type="date" id="calendar-through" required></label>
+      </div>
+      <p id="calendar-error" class="status" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="calendar-close" type="button">Đóng</button>
+        <button class="primary" type="submit">Tải .ics và mở Google Calendar</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="periods-dialog" aria-labelledby="periods-title">
+    <h2 id="periods-title">Thời gian biểu</h2>
+    <div class="periods-controls">
+      <label for="periods-campus">Cơ sở</label>
+      <select id="periods-campus">
+        <option value="2">Linh Trung</option>
+        <option value="1">Nguyễn Văn Cừ</option>
+      </select>
+    </div>
+    <div id="periods-content"></div>
+    <p class="muted">Nguồn: <a href="https://stsv.hcmus.edu.vn/phan-bo-gio-hoc" target="_blank" rel="noopener">Sổ tay Sinh viên HCMUS</a></p>
+    <form method="dialog" class="dialog-actions">
+      <button>Đóng</button>
+    </form>
+  </dialog>
+  <dialog id="combo-dialog" class="wide-dialog" aria-labelledby="combo-title">
+    <h2 id="combo-title">Tạo lịch học bằng tổ hợp</h2>
+    <div id="combo-selection">
+      <div class="periods-controls">
+        <label id="combo-term-label" for="combo-term">Học kỳ</label>
+        <select id="combo-term"></select>
+      </div>
+      <label class="sr-only" for="combo-search">Tìm môn</label>
+      <input id="combo-search" type="search" placeholder="Tìm mã môn hoặc tên môn…">
+      <div id="combo-subjects" class="choice-list" role="group" aria-label="Các môn mở"></div>
+    </div>
+    <p id="combo-status" class="status" role="status"></p>
+    <p id="combo-selected-names" class="combo-selected-names" hidden></p>
+    <div class="dialog-actions">
+      <button id="combo-close">Đóng</button>
+      <button id="combo-run" class="primary" disabled>Tìm tổ hợp</button>
+    </div>
+  </dialog>
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <h2 id="reset-title">Đặt lại lịch đang xếp?</h2>
+    <p>Tất cả lớp trong lịch hiện tại sẽ bị bỏ khỏi lưới. Bạn vẫn có thể mở các thời khóa biểu đã lưu.</p>
+    <form method="dialog" class="dialog-actions">
+      <button value="cancel" autofocus>Giữ lịch</button>
+      <button class="danger" value="reset">Đặt lại lịch</button>
+    </form>
+  </dialog>
+  <dialog id="saved-dialog" class="wide-dialog" aria-labelledby="saved-title">
+    <h2 id="saved-title">Các thời khóa biểu đã lưu</h2>
+    <p id="saved-status" class="status" role="status"></p>
+    <ul id="saved-list" class="choice-list"></ul>
+    <div class="dialog-actions">
+      <button id="saved-delete" class="danger" disabled>Xóa lịch đã chọn</button>
+      <button id="saved-new">Lịch mới</button>
+      <button id="saved-close">Đóng</button>
+    </div>
+  </dialog>
+  <script src="js/theme.js"></script>
+  <script src="js/vendor/xlsx.full.min.js"></script>
+  <script type="module" src="js/planner.js"></script>
+</body>
+</html>
